@@ -21,51 +21,51 @@ const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 const newLinks = [
     {
-        text: 'Join Our WhatsApp Community',
-        href: 'https://chat.whatsapp.com/Iy46aF2sL44FhFC5a2hqkv',
-        icon: '💬',
+        text: 'WhatsApp — 09777061225',
+        href: 'https://wa.me/639777061225',
+        icon: '',
         variant: 'primary',
         order: 1
     },
     {
-        text: 'Contact Us on WhatsApp',
-        href: 'https://wa.me/639178520660',
-        icon: '📲',
+        text: 'WhatsApp Community: GOSSIP GLOW MACAU',
+        href: 'https://chat.whatsapp.com/CnCS55lP6vGGHM2m7UMtI0',
+        icon: '',
         variant: 'primary',
         order: 2
     },
     {
-        text: 'Instagram — Gellies Peppies',
-        href: 'https://www.instagram.com/gellies.peppies08',
-        icon: '📸',
+        text: 'TikTok — Gossip Glow Macau',
+        href: 'https://tiktok.com/@yourglowbooster',
+        icon: '',
         variant: 'social',
         order: 3
     },
     {
-        text: 'Facebook — Gellies Peppies',
-        href: 'https://www.facebook.com/share/1EsjenZVrK/?mibextid=wwXIfr',
-        icon: '📘',
+        text: 'TikTok — Gossip Glow Macau',
+        href: 'https://tiktok.com/@skin.glow.booster',
+        icon: '',
         variant: 'social',
         order: 4
     },
     {
-        text: 'Telegram — Direct Chat',
-        href: 'https://t.me/angie587',
-        icon: '📨',
+        text: 'TikTok — Gossip Glow Macau3',
+        href: 'https://www.tiktok.com/@glow.booster2',
+        icon: '',
         variant: 'social',
         order: 5
     },
     {
-        text: 'TikTok — Gellies Peppies',
-        href: 'https://www.tiktok.com/@gellies.peppiesforyou?_r=1&_t=ZS-931dUxI42t7',
-        icon: '🎶',
-        variant: 'social',
+        text: 'Email — glowskinbooster@hotmail.com',
+        href: 'mailto:glowskinbooster@hotmail.com',
+        icon: '',
+        variant: 'contact',
         order: 6
     }
 ];
 
 const seed = async () => {
-    console.log('Starting seed process...');
+    console.log('Starting seed process for GOSSIP GLOW MACAU...');
 
     // 1. Fetch all existing IDs first
     const { data: existingLinks, error: fetchError } = await supabase

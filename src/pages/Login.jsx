@@ -3,73 +3,59 @@ import { useNavigate } from 'react-router-dom';
 import './Login.css';
 
 const Login = () => {
-    const HARDCODED_PASS = 'paurelink@Admin!123';
+  const [password, setPassword] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const navigate = useNavigate();
 
-    const [password, setPassword] = useState('');
-    const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
-    const navigate = useNavigate();
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setError(null);
 
-    const handleLogin = async (e) => {
-        e.preventDefault();
-        setLoading(true);
-        setError(null);
+    if (password === 'GGMlinks@Admin!123') {
+      sessionStorage.setItem('isAdmin', 'true');
+      navigate('/admin');
+    } else {
+      setLoading(false);
+      setError('Incorrect password. Please try again.');
+    }
+  };
 
-        // Simple client-side check (trimmed to ignore accidental spaces)
-        // The original code only had a password field.
-        // Assuming the user wants to replace the password check with a new hardcoded password check.
-        // The provided snippet includes an 'email' check, but no 'email' state or input exists.
-        // I will adapt the instruction to only use the 'password' state that is available.
-        // If the user intended to add an email field, that would be a separate instruction.
-        if (password === 'GPlinks@Admin!123') {
-            // Successful login
-            sessionStorage.setItem('isAdmin', 'true');
-            navigate('/admin');
-        } else {
-            console.log('Login attempt failed. Typed:', password); // Debug log
-            setLoading(false);
-            setError("Incorrect password. Please try again.");
-        }
-    };
+  return (
+    <div className="login-container">
+      <div className="bg-glow bg-glow-1"></div>
+      <div className="bg-glow bg-glow-2"></div>
 
-    return (
-        <div className="login-container">
-            {/* Background Decor */}
-            <div className="bg-decor bg-orb-1"></div>
-            <div className="bg-decor bg-orb-2"></div>
+      <div className="login-card animate-fade-in">
+        <div className="login-brand">GOSSIP GLOW</div>
+        <h1 className="login-title">Admin Login</h1>
 
-            <div className="login-card animate-fade-in">
-                <h1 className="login-title">
-                    Admin Login
-                </h1>
+        {error && (
+          <div className="login-error">{error}</div>
+        )}
 
-                {error && (
-                    <div className="login-error">
-                        {error}
-                    </div>
-                )}
-
-                <form onSubmit={handleLogin} className="login-form">
-                    <input
-                        type="password"
-                        placeholder="Enter Admin Password"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                        className="login-input"
-                        required
-                        autoFocus
-                    />
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className="login-button"
-                    >
-                        {loading ? 'Verifying...' : 'Access Dashboard'}
-                    </button>
-                </form>
-            </div>
-        </div>
-    );
+        <form onSubmit={handleLogin} className="login-form">
+          <input
+            type="password"
+            placeholder="Enter Admin Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            className="login-input"
+            required
+            autoFocus
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="login-button"
+          >
+            {loading ? 'Verifying...' : 'Access Dashboard'}
+          </button>
+        </form>
+      </div>
+    </div>
+  );
 };
 
 export default Login;

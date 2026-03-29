@@ -1,60 +1,219 @@
+/* ============================================
+   Link Button — GOSSIP GLOW MACAU
+   ============================================ */
+
 .link-button {
-    width: 100%;
-    max-width: 450px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 12px;
-    margin-bottom: 16px;
-    padding: 16px 24px;
-    border-radius: 50px;
-    font-weight: 600;
-    text-align: center;
-    text-decoration: none;
-    transition: all 0.3s ease-out;
-    position: relative;
-    overflow: hidden;
+  width: 100%;
+  max-width: 480px;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.95rem 1.25rem;
+  border-radius: var(--radius-full);
+  font-weight: 500;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-/* Primary Variant (Violet Filled) */
+/* Shimmer effect overlay */
+.link-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.15),
+    transparent
+  );
+  transition: left 0.5s ease;
+  pointer-events: none;
+}
+
+.link-button:hover::before {
+  left: 100%;
+}
+
+/* === Primary Variant (Gradient filled) === */
 .link-button--primary {
-    background: var(--button-primary-gradient);
-    color: var(--color-white);
-    border: none;
-    box-shadow: 0 4px 15px rgba(138, 43, 226, 0.3);
+  background: var(--button-gradient);
+  color: var(--color-white);
+  border: none;
+  box-shadow:
+    0 4px 16px rgba(244, 124, 168, 0.3),
+    0 1px 3px rgba(0, 0, 0, 0.06);
 }
 
 .link-button--primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(138, 43, 226, 0.4);
-    filter: brightness(1.1);
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 24px rgba(244, 124, 168, 0.4),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+  filter: brightness(1.05);
 }
 
-/* Social/Secondary Variant (Violet Outline) */
+.link-button--primary:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(244, 124, 168, 0.3);
+}
+
+/* === Social Variant (White card with accent) === */
 .link-button--social {
-    background: rgba(255, 255, 255, 0.6);
-    border: 2px solid var(--color-primary);
-    /* Changed from secondary-dark (pink) to primary (violet) */
-    color: var(--color-text);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(246, 182, 207, 0.3);
+  color: var(--color-text);
+  box-shadow: 0 2px 12px rgba(244, 124, 168, 0.08);
 }
 
 .link-button--social:hover {
-    background: var(--color-primary);
-    color: var(--color-white);
-    border-color: var(--color-primary);
-    transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(179, 136, 255, 0.4);
-    /* Violet shadow */
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.9);
+  border-color: var(--color-pink-light);
+  box-shadow:
+    0 6px 20px rgba(244, 124, 168, 0.15),
+    0 1px 3px rgba(0, 0, 0, 0.04);
 }
 
-.link-button-icon {
-    font-size: 1.4rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+.link-button--social:active {
+  transform: translateY(0);
 }
 
+/* === Contact Variant === */
+.link-button--contact {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(201, 138, 187, 0.2);
+  color: var(--color-text);
+  box-shadow: 0 2px 8px rgba(155, 93, 229, 0.06);
+}
+
+.link-button--contact:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.85);
+  border-color: var(--color-mauve);
+  box-shadow: 0 6px 18px rgba(201, 138, 187, 0.15);
+}
+
+.link-button--contact:active {
+  transform: translateY(0);
+}
+
+/* === Icon === */
+.link-button-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.link-button-svg-icon {
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.link-button-svg-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Icon color overrides for social variant */
+.link-button--social .icon-whatsapp,
+.link-button--contact .icon-whatsapp {
+  color: #25D366;
+}
+
+.link-button--social .icon-tiktok {
+  color: var(--color-text);
+}
+
+.link-button--social .icon-email,
+.link-button--contact .icon-email {
+  color: var(--color-pink);
+}
+
+.link-button--social .icon-phone,
+.link-button--contact .icon-phone {
+  color: var(--color-mauve);
+}
+
+/* Primary variant icons stay white */
+.link-button--primary .link-button-svg-icon {
+  color: var(--color-white);
+}
+
+.link-button-emoji {
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+/* === Text === */
 .link-button-text {
-    letter-spacing: 0.02em;
-    font-size: 1.05rem;
+  flex: 1;
+  font-size: 0.92rem;
+  letter-spacing: 0.01em;
+  line-height: 1.3;
+}
+
+/* === Arrow === */
+.link-button-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+
+.link-button:hover .link-button-arrow {
+  opacity: 0.6;
+  transform: translateX(0);
+}
+
+.link-button--primary .link-button-arrow {
+  color: var(--color-white);
+}
+
+/* === Mobile Tap States === */
+@media (hover: none) {
+  .link-button:active {
+    transform: scale(0.98);
+  }
+
+  .link-button-arrow {
+    opacity: 0.3;
+    transform: translateX(0);
+  }
+}
+
+/* === Responsive === */
+@media (max-width: 480px) {
+  .link-button {
+    padding: 0.85rem 1.1rem;
+    gap: 0.6rem;
+  }
+
+  .link-button-text {
+    font-size: 0.87rem;
+  }
+
+  .link-button-svg-icon {
+    width: 20px;
+    height: 20px;
+  }
 }
